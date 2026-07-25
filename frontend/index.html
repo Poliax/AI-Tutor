@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专升本高等数学 · AI 答疑老师</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 思源宋体 + 思源黑体 + Computer Modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: 考纲导航 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">📐</span>
+                    <div class="logo-text">
+                        <h1>AI 高数老师</h1>
+                        <span class="logo-sub">专升本 · 高等数学</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="province-selector">
+                <div class="nav-label">选择省份</div>
+                <select id="provinceSelect" class="province-dropdown">
+                    <option value="">通用考纲</option>
+                </select>
+                <select id="levelSelect" class="province-dropdown" style="display:none;margin-top:4px;">
+                </select>
+            </div>
+
+            <nav class="syllabus-nav">
+                <div class="nav-label">考纲章节</div>
+                <div class="chapter-list" id="chapterList">
+                    <!-- 由 JS 动态生成 -->
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-full" id="resetBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+                    新对话
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile backdrop -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <div class="chat-header">
+                <button class="mobile-menu-btn" id="menuBtn" aria-label="菜单">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="chat-header-info">
+                    <span class="chat-subject-icon">📐</span>
+                    <div>
+                        <span class="chat-subject-name">高等数学</span>
+                        <span class="chat-subject-sub">专升本 · 严格按照考纲答疑</span>
+                    </div>
+                </div>
+                <span class="chat-status">在线</span>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-message" id="welcomeMessage">
+                    <div class="welcome-icon">📐</div>
+                    <h2>你好！我是你的高数 AI 辅导老师</h2>
+                    <p class="welcome-desc">
+                        严格按照专升本高等数学官方考纲进行答疑。<br>
+                        选择左侧章节或直接输入你的问题。
+                    </p>
+                    <div class="welcome-suggestions" id="suggestions"></div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea
+                        id="messageInput"
+                        class="message-input"
+                        placeholder="输入你的高数问题..."
+                        rows="1"
+                    ></textarea>
+                    <button class="btn btn-primary btn-send" id="sendBtn" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                </div>
+                <p class="input-hint">按 Enter 发送，Shift+Enter 换行</p>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+                <span class="chat-status" id="chatStatus">在线</span>

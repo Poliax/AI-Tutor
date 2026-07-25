@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 环境变量
+.env
+.env.local
+
+# 系统文件
+.DS_Store
+
+# 生成的提示词文件
+backend/syllabuses/*_prompt.txt
+
+# 临时测试文件
+test_math.html
+/tmp/

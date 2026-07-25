@@ -1,0 +1,9 @@
+.venv
+__pycache__
+.DS_Store
+.git
+*.pyc
+.env.local
+node_modules
+test_math.html
+/backend/syllabuses/*_prompt.txt

@@ -1,0 +1,758 @@
+/* ============================================
+   直播授课系统 · 共享样式
+   ============================================ */
+
+:root {
+    --live-primary: #6366f1;
+    --live-primary-dark: #4f46e5;
+    --live-primary-light: #eef2ff;
+    --live-success: #10b981;
+    --live-danger: #ef4444;
+    --live-warning: #f59e0b;
+    --live-bg: #0f172a;
+    --live-bg-card: #1e293b;
+    --live-bg-surface: #334155;
+    --live-bg-hover: #475569;
+    --live-border: rgba(255,255,255,0.1);
+    --live-text: #f1f5f9;
+    --live-text-secondary: #94a3b8;
+    --live-text-muted: #64748b;
+    --live-radius: 8px;
+    --live-radius-lg: 12px;
+}
+
+body.live-theme {
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+    background: var(--live-bg);
+    color: var(--live-text);
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ---------- Layout ---------- */
+.live-app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.live-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--live-bg-card);
+    border-bottom: 1px solid var(--live-border);
+    height: 48px;
+    min-height: 48px;
+    z-index: 10;
+}
+
+.live-main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+.live-board-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.live-sidebar {
+    width: 300px;
+    min-width: 300px;
+    background: var(--live-bg-card);
+    border-left: 1px solid var(--live-border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ---------- Topbar Elements ---------- */
+.live-logo {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--live-text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.live-logo svg { flex-shrink: 0; }
+
+.live-room-badge {
+    background: var(--live-primary-dark);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.live-room-badge:hover { background: var(--live-primary); }
+
+.live-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    color: var(--live-text-secondary);
+    margin-left: auto;
+}
+
+.live-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--live-success);
+}
+
+.live-status-dot.offline { background: var(--live-text-muted); }
+
+.live-student-count {
+    font-size: 0.75rem;
+    color: var(--live-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ---------- Buttons ---------- */
+.live-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: var(--live-radius);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.live-btn:active { transform: scale(0.96); }
+
+.live-btn-primary {
+    background: var(--live-primary);
+    color: white;
+}
+.live-btn-primary:hover { background: var(--live-primary-dark); }
+
+.live-btn-success {
+    background: var(--live-success);
+    color: white;
+}
+.live-btn-success:hover { opacity: 0.85; }
+
+.live-btn-danger {
+    background: var(--live-danger);
+    color: white;
+}
+.live-btn-danger:hover { opacity: 0.85; }
+
+.live-btn-ghost {
+    background: transparent;
+    color: var(--live-text-secondary);
+    border: 1px solid var(--live-border);
+}
+.live-btn-ghost:hover {
+    background: var(--live-bg-surface);
+    color: var(--live-text);
+}
+
+.live-btn-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+    color: var(--live-text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.12s;
+}
+.live-btn-icon:hover {
+    background: var(--live-bg-surface);
+    color: var(--live-text);
+}
+.live-btn-icon.active {
+    background: var(--live-primary-dark);
+    color: white;
+}
+
+/* ---------- Whiteboard ---------- */
+.board-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+    background: #f8fafc;
+}
+
+.board-container canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ---------- Board Toolbar ---------- */
+.board-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: var(--live-bg-card);
+    border-bottom: 1px solid var(--live-border);
+    flex-wrap: wrap;
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--live-border);
+    flex-shrink: 0;
+}
+
+.color-picker-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.color-swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.12s;
+    flex-shrink: 0;
+}
+
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch.active { border-color: white; box-shadow: 0 0 0 1px #475569; }
+
+.size-picker {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.size-dot {
+    border-radius: 50%;
+    background: var(--live-text-secondary);
+    cursor: pointer;
+    transition: all 0.12s;
+    flex-shrink: 0;
+}
+.size-dot:hover { background: var(--live-text); }
+.size-dot.active { background: var(--live-primary); }
+
+/* ---------- Sidebar Panels ---------- */
+.sidebar-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--live-border);
+    flex-shrink: 0;
+}
+
+.sidebar-tab {
+    flex: 1;
+    padding: 8px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--live-text-muted);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    transition: all 0.12s;
+    border-bottom: 2px solid transparent;
+}
+.sidebar-tab:hover { color: var(--live-text-secondary); }
+.sidebar-tab.active {
+    color: var(--live-primary);
+    border-bottom-color: var(--live-primary);
+}
+
+.sidebar-panel {
+    flex: 1;
+    overflow-y: auto;
+    display: none;
+    padding: 8px;
+}
+.sidebar-panel.active { display: block; }
+
+/* ---------- Chat ---------- */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chat-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.chat-msg-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chat-msg-name {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--live-text);
+}
+.chat-msg-name.teacher { color: var(--live-primary); }
+
+.chat-msg-time {
+    font-size: 0.62rem;
+    color: var(--live-text-muted);
+}
+
+.chat-msg-body {
+    font-size: 0.82rem;
+    color: var(--live-text-secondary);
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 6px;
+    padding: 8px;
+    border-top: 1px solid var(--live-border);
+    flex-shrink: 0;
+}
+
+.chat-input {
+    flex: 1;
+    background: var(--live-bg);
+    border: 1px solid var(--live-border);
+    border-radius: var(--live-radius);
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    color: var(--live-text);
+    font-family: inherit;
+    outline: none;
+    resize: none;
+}
+.chat-input:focus { border-color: var(--live-primary); }
+.chat-input::placeholder { color: var(--live-text-muted); }
+
+.chat-empty {
+    text-align: center;
+    padding: 30px 10px;
+    color: var(--live-text-muted);
+    font-size: 0.82rem;
+}
+
+/* ---------- Student List ---------- */
+.student-list {
+    padding: 4px 0;
+}
+
+.student-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: var(--live-radius);
+    font-size: 0.82rem;
+    color: var(--live-text-secondary);
+}
+
+.student-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--live-bg-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--live-text);
+    flex-shrink: 0;
+}
+
+/* ---------- Video ---------- */
+.video-container {
+    position: relative;
+    background: #000;
+    border-radius: var(--live-radius);
+    overflow: hidden;
+    aspect-ratio: 16/9;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--live-bg);
+    color: var(--live-text-muted);
+    font-size: 0.8rem;
+}
+
+.video-container-sm {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    border-radius: var(--live-radius);
+    overflow: hidden;
+}
+
+.video-container-sm video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Join Screen ---------- */
+.join-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: var(--live-bg);
+}
+
+.join-card {
+    background: var(--live-bg-card);
+    border: 1px solid var(--live-border);
+    border-radius: var(--live-radius-lg);
+    padding: 36px 32px;
+    width: 360px;
+    max-width: 90vw;
+}
+
+.join-card h2 {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.join-card p.sub {
+    text-align: center;
+    color: var(--live-text-secondary);
+    font-size: 0.82rem;
+    margin: 0 0 20px;
+}
+
+.join-field {
+    margin-bottom: 14px;
+}
+
+.join-field label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--live-text-secondary);
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.join-field input {
+    width: 100%;
+    padding: 9px 12px;
+    background: var(--live-bg);
+    border: 1px solid var(--live-border);
+    border-radius: var(--live-radius);
+    color: var(--live-text);
+    font-size: 0.85rem;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.join-field input:focus {
+    border-color: var(--live-primary);
+}
+
+.join-field input::placeholder { color: var(--live-text-muted); }
+
+.join-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    background: var(--live-primary);
+    color: white;
+    border: none;
+    border-radius: var(--live-radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.12s;
+}
+.join-btn:hover { background: var(--live-primary-dark); }
+.join-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.join-error {
+    color: var(--live-danger);
+    font-size: 0.78rem;
+    margin-top: 6px;
+    display: none;
+    text-align: center;
+}
+.join-error.show { display: block; }
+
+/* ---------- Teacher Home (create / join) ---------- */
+.teacher-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: var(--live-bg);
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.teacher-home-card {
+    background: var(--live-bg-card);
+    border: 1px solid var(--live-border);
+    border-radius: var(--live-radius-lg);
+    padding: 32px;
+    width: 320px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s;
+}
+
+.teacher-home-card:hover {
+    border-color: var(--live-primary);
+    transform: translateY(-2px);
+}
+
+.teacher-home-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.teacher-home-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.teacher-home-card p {
+    font-size: 0.82rem;
+    color: var(--live-text-secondary);
+    margin: 0;
+}
+
+/* ---------- Toast ---------- */
+.live-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--live-bg-card);
+    border: 1px solid var(--live-border);
+    color: var(--live-text);
+    padding: 10px 20px;
+    border-radius: var(--live-radius);
+    font-size: 0.82rem;
+    opacity: 0;
+    transition: all 0.25s ease;
+    pointer-events: none;
+    z-index: 9999;
+    white-space: nowrap;
+}
+.live-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- Copy tooltip ---------- */
+.copy-tooltip {
+    position: absolute;
+    background: var(--live-bg-card);
+    color: var(--live-text);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    white-space: nowrap;
+    z-index: 100;
+}
+.copy-tooltip.show { opacity: 1; }
+
+/* ---------- Scrollbar ---------- */
+.live-sidebar ::-webkit-scrollbar,
+.chat-messages::-webkit-scrollbar,
+.sidebar-panel::-webkit-scrollbar {
+    width: 4px;
+}
+.live-sidebar ::-webkit-scrollbar-track,
+.chat-messages::-webkit-scrollbar-track,
+.sidebar-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+.live-sidebar ::-webkit-scrollbar-thumb,
+.chat-messages::-webkit-scrollbar-thumb,
+.sidebar-panel::-webkit-scrollbar-thumb {
+    background: var(--live-bg-surface);
+    border-radius: 2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .live-sidebar {
+        position: fixed;
+        right: -300px;
+        top: 48px;
+        bottom: 0;
+        z-index: 20;
+        transition: right 0.2s ease;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.3);
+    }
+    .live-sidebar.open { right: 0; }
+    .live-sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 19;
+    }
+    .live-sidebar-backdrop.open { display: block; }
+}
+
+@media (max-width: 480px) {
+    .live-topbar { gap: 8px; padding: 6px 10px; }
+    .board-toolbar { gap: 4px; padding: 4px 6px; }
+    .teacher-home-card { width: 280px; }
+    .join-card { padding: 28px 20px; }
+}
+
+/* ---------- Pre-broadcast overlay ---------- */
+.pre-broadcast-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: var(--live-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pre-broadcast-card {
+    text-align: center;
+    max-width: 400px;
+    padding: 40px 36px;
+}
+
+.pre-broadcast-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+}
+
+.pre-broadcast-card h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.pre-broadcast-desc {
+    font-size: 0.82rem;
+    color: var(--live-text-secondary);
+    margin: 0 0 18px;
+}
+
+.pre-broadcast-code {
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--live-primary);
+    background: var(--live-primary-light);
+    color: var(--live-primary-dark);
+    padding: 10px 24px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-family: "SF Mono", "Menlo", monospace;
+}
+
+.pre-broadcast-hint {
+    font-size: 0.75rem;
+    color: var(--live-text-muted);
+    margin: 0 0 20px;
+}
+
+.pre-broadcast-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 32px;
+    background: var(--live-success);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+}
+.pre-broadcast-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+.pre-broadcast-btn:active {
+    transform: scale(0.97);
+}
+
+/* ---------- Board locked overlay ---------- */
+.board-locked-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--live-text-muted);
+    font-size: 0.85rem;
+    pointer-events: none;
+    z-index: 5;
+}
+.board-locked-overlay svg {
+    opacity: 0.4;
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>学生看课端</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Noto Sans SC","PingFang SC",sans-serif;background:#0f172a;color:#f1f5f9;height:100vh;overflow:hidden}
+.join-screen{display:flex;align-items:center;justify-content:center;height:100vh}
+.join-card{background:#1e293b;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:36px 32px;width:360px;max-width:90vw}
+.join-card h2{text-align:center;font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.join-card .sub{text-align:center;color:#94a3b8;font-size:.82rem;margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.78rem;color:#94a3b8;margin-bottom:4px}
+.field input{width:100%;padding:9px 12px;background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#f1f5f9;font-size:.85rem;font-family:inherit;outline:none;box-sizing:border-box}
+.field input:focus{border-color:#6366f1}
+.jbtn{width:100%;padding:10px;margin-top:8px;background:#6366f1;color:#fff;border:none;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit}
+.jbtn:hover{background:#4f46e5}.jbtn:disabled{opacity:.5;cursor:not-allowed}
+.jerr{color:#ef4444;font-size:.78rem;margin-top:6px;display:none;text-align:center}
+.jerr.show{display:block}
+.room{display:none;position:fixed;inset:0;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:8px;padding:8px 16px;background:#1e293b;border-bottom:1px solid rgba(255,255,255,0.1);height:48px;z-index:10}
+.logo{font-weight:700;font-size:.9rem}
+.rcode{background:#3730a3;color:#fff;padding:3px 10px;border-radius:4px;font-size:.8rem;font-weight:600;letter-spacing:1px}
+.status{font-size:.75rem;color:#94a3b8;display:flex;align-items:center;gap:4px;margin-left:auto}
+.sdot{width:6px;height:6px;border-radius:50%;background:#10b981}
+.sdot.off{background:#64748b}
+.cnt{font-size:.75rem;color:#94a3b8}
+.main{flex:1;display:flex;overflow:hidden}
+.ba{flex:1;position:relative;overflow:hidden;background:#f8fafc;display:flex;align-items:center;justify-content:center}
+.ba canvas{position:absolute;top:0;left:0}
+.wm{position:absolute;bottom:8px;right:10px;font-size:.7rem;color:#94a3b8;background:rgba(15,23,42,0.6);padding:2px 8px;border-radius:4px;pointer-events:none}
+.sidebar{width:280px;min-width:280px;background:#1e293b;border-left:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column}
+.stabs{display:flex;border-bottom:1px solid rgba(255,255,255,0.1)}
+.stab{flex:1;padding:8px;text-align:center;font-size:.78rem;color:#64748b;cursor:pointer;border:none;background:transparent;font-family:inherit;border-bottom:2px solid transparent}
+.stab.act{color:#6366f1;border-bottom-color:#6366f1}
+spanel{flex:1;overflow-y:auto;display:none;padding:8px}
+spanel.act{display:block}
+.chats{flex-direction:column;padding:8px;gap:8px;overflow-y:auto;height:100%}
+.cmsg{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.ch{display:flex;align-items:center;gap:6px}
+.cn{font-size:.72rem;font-weight:600}.cn.t{color:#6366f1}
+.ct2{font-size:.62rem;color:#64748b}
+.cb2{font-size:.82rem;color:#94a3b8;line-height:1.5;word-break:break-word}
+.cinp{display:flex;gap:6px;padding:8px;border-top:1px solid rgba(255,255,255,0.1)}
+.cinp input{flex:1;background:#0f172a;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:7px 10px;font-size:.8rem;color:#f1f5f9;font-family:inherit;outline:none}
+.cinp input:focus{border-color:#6366f1}
+.sendbtn{padding:7px 14px;background:#6366f1;color:#fff;border:none;border-radius:8px;font-size:.8rem;cursor:pointer;font-family:inherit}
+.leavebtn{padding:6px 12px;border-radius:8px;border:none;background:#ef4444;color:#fff;font-size:.78rem;cursor:pointer;font-family:inherit}
+.cempty{text-align:center;padding:30px 10px;color:#64748b;font-size:.82rem}
+.vw{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vw video{width:100%;height:100%;object-fit:cover}
+.vo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#64748b;font-size:.8rem}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:#1e293b;color:#f1f5f9;padding:10px 20px;border-radius:8px;font-size:.82rem;opacity:0;transition:all .25s;pointer-events:none;z-index:9999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body><div id="dbg" style="position:fixed;top:4px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:4px;font-size:11px;z-index:99999;background:#10b981;color:#fff">JS OK</div>
+<div class="join-screen" id="js">
+  <div class="join-card">
+    <h2>📚 加入课堂</h2>
+    <p class="sub">输入老师的房间号</p>
+    <div class="field"><label>房间号</label><input type="text" id="rc" placeholder="A1B2C3" maxlength="6" style="text-transform:uppercase;letter-spacing:2px;font-weight:600"></div>
+    <div class="field"><label>昵称</label><input type="text" id="sn" placeholder="你的名字" maxlength="12"></div>
+    <button class="jbtn" id="jb" disabled>加入课堂</button>
+    <div class="jerr" id="je"></div>
+  </div>
+</div>
+<div class="room" id="lr">
+  <div class="topbar">
+    <span class="logo">📺 直播授课</span>
+    <span class="rcode" id="rb">---</span>
+    <span class="status"><span class="sdot" id="sd"></span><span id="st">连接中...</span></span>
+    <span class="cnt">👥 <span id="cn">0</span>人</span>
+    <div style="margin-left:auto"><button class="leavebtn" id="lb">退出</button></div>
+  </div>
+  <div class="main">
+    <div class="ba" id="bw"><canvas id="cv"></canvas><div class="wm">老师白板 · 实时同步</div></div>
+    <div class="sidebar" id="sb">
+      <div class="stabs"><button class="stab act" data-t="chat">💬 聊天</button><button class="stab" data-t="cam">📷 老师</button></div>
+      <div class="spanel act" id="chatP"><div id="ch" style="flex:1;overflow-y:auto;padding:8px"><div class="cempty">欢迎提问！</div></div><div class="cinp"><input id="ci" placeholder="输入问题..."><button class="sendbtn" id="cs">发送</button></div></div>
+      <div class="spanel" id="camP"><div class="vw"><video id="tv" playsinline autoplay></video><div class="vo" id="vo">📷 等待老师开启摄像头...</div></div></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="tt"></div>
+<script>
+window.addEventListener("DOMContentLoaded",function(){
+"use strict";
+var dbg=$("#dbg");if(dbg)dbg.textContent="JS running";
+function $(s,p){return(p||document).querySelector(s)}
+function $$(s,p){return Array.prototype.slice.call((p||document).querySelectorAll(s))}
+
+var S={rid:null,sid:null,ev:null,name:"",stk:[],pc:null,tsid:null};
+var D={};
+D.js=$("#js");D.lr=$("#lr");D.rc=$("#rc");D.sn=$("#sn");D.jb=$("#jb");D.je=$("#je");
+D.rb=$("#rb");D.sd=$("#sd");D.st=$("#st");D.cn=$("#cn");D.bw=$("#bw");D.cv=$("#cv");
+D.ctx=D.cv.getContext("2d");D.ch=$("#ch");D.ci=$("#ci");D.cs=$("#cs");
+D.tv=$("#tv");D.vo=$("#vo");D.lb=$("#lb");D.tt=$("#tt");
+
+var tt=null;
+function t(m,d){d=d||2000;D.tt.textContent=m;D.tt.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){D.tt.classList.remove("show")},d)}
+
+function act(a,p){
+if(!S.rid||!S.sid)return;
+fetch("/api/live/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({room_id:S.rid,sid:S.sid,action:a,payload:p||{}})}).catch(function(){});
+}
+
+function sse(rid,sid,name){
+var u="/api/live/stream?room_id="+encodeURIComponent(rid)+"&sid="+encodeURIComponent(sid)+"&name="+encodeURIComponent(name)+"&is_teacher=0";
+S.ev=new EventSource(u);
+S.ev.addEventListener("board:stroke",function(e){try{var d=JSON.parse(e.data);if(d.stroke){S.stk.push(d.stroke);ds(D.ctx,d.stroke)}}catch(e){}});
+S.ev.addEventListener("board:undo",function(){S.stk.pop();redraw()});
+S.ev.addEventListener("board:clear",function(){S.stk=[];redraw()});
+S.ev.addEventListener("board:state",function(e){try{var d=JSON.parse(e.data);if(d.strokes){S.stk=d.strokes;redraw()}}catch(e){}});
+S.ev.addEventListener("chat:message",function(e){try{addChat(JSON.parse(e.data))}catch(e){}});
+S.ev.addEventListener("student:joined",function(e){try{var d=JSON.parse(e.data);D.cn.textContent=d.count}catch(e){}});
+S.ev.addEventListener("student:left",function(e){try{var d=JSON.parse(e.data);D.cn.textContent=d.count}catch(e){}});
+S.ev.addEventListener("teacher:video_state",function(e){try{var d=JSON.parse(e.data);if(!d.active){D.tv.srcObject=null;D.vo.style.display="flex"}else{D.vo.style.display="none"}}catch(e){}});
+S.ev.addEventListener("signal:offer",function(e){try{var d=JSON.parse(e.data);S.tsid=d.from_sid;hOffer(d.offer)}catch(e){}});
+S.ev.addEventListener("signal:ice",function(e){try{var d=JSON.parse(e.data);if(S.pc&&d.candidate)S.pc.addIceCandidate(new RTCIceCandidate(d.candidate)).catch(function(){})}catch(e){}});
+S.ev.onopen=function(){D.sd.className="sdot";D.st.textContent="已加入";setTimeout(function(){act("board:get_state",{})},500)};
+S.ev.onerror=function(){D.sd.className="sdot off";D.st.textContent="断开"};
+}
+
+function n(){return new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})}
+
+// 输入校验
+D.rc.addEventListener("input",function(){D.rc.value=D.rc.value.toUpperCase().replace(/[^A-Z0-9]/g,"");D.je.classList.remove("show");D.jb.disabled=!(D.rc.value.length>=4&&D.sn.value.trim())});
+D.sn.addEventListener("input",function(){D.je.classList.remove("show");D.jb.disabled=!(D.rc.value.length>=4&&D.sn.value.trim())});
+
+// 加入
+function join(){
+var code=D.rc.value.trim().toUpperCase();
+var name=D.sn.value.trim();
+if(code.length<4){D.je.textContent="房间号至少4位";D.je.classList.add("show");return}
+if(!name){D.je.textContent="请输入昵称";D.je.classList.add("show");return}
+S.name=name;S.sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);S.rid=code;
+D.jb.disabled=true;D.jb.textContent="加入中...";
+fetch("/api/live/join_room",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({room_id:code,name:name})}).then(function(r){return r.json()}).then(function(d){
+if(d.error){D.je.textContent=d.error;D.je.classList.add("show");D.jb.disabled=false;D.jb.textContent="加入课堂";return}
+D.js.style.display="none";D.lr.style.display="flex";D.rb.textContent="📺 "+d.room_id;
+init();sse(code,S.sid,name);
+}).catch(function(e){D.je.textContent="连接失败: "+e.message;D.je.classList.add("show");D.jb.disabled=false;D.jb.textContent="加入课堂"});
+}
+
+D.jb.addEventListener("click",join);
+D.rc.addEventListener("keydown",function(e){if(e.key==="Enter"&&!D.jb.disabled)join()});
+D.sn.addEventListener("keydown",function(e){if(e.key==="Enter"&&!D.jb.disabled)join()});
+
+D.lb.addEventListener("click",function(){if(confirm("退出?")){if(S.pc)S.pc.close();if(S.ev)S.ev.close();location.reload()}});
+
+D.cs.addEventListener("click",function(){var v=D.ci.value.trim();if(!v||!S.rid)return;act("chat:send",{message:v});D.ci.value=""});
+D.ci.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();D.cs.click()}});
+
+// 侧边栏
+$$(".stab").forEach(function(t){t.addEventListener("click",function(){$$(".stab").forEach(function(x){x.classList.remove("act")});$$(".spanel").forEach(function(x){x.classList.remove("act")});t.classList.add("act");var p=document.getElementById(t.dataset.t+"P");if(p)p.classList.add("act")})});
+
+function addChat(d){var em=D.ch.querySelector(".cempty");if(em)em.remove();var el=document.createElement("div");el.className="cmsg";el.innerHTML='<div class="ch"><span class="cn'+(d.is_teacher?" t":"")+'">'+(d.is_teacher?"👨‍🏫 ":"")+esc(d.name)+'</span><span class="ct2">'+(d.time||"")+'</span></div><div class="cb2">'+esc(d.message)+"</div>";D.ch.appendChild(el);D.ch.scrollTop=D.ch.scrollHeight}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function init(){var r=D.bw.getBoundingClientRect(),dpr=window.devicePixelRatio||1;D.cv.width=r.width*dpr;D.cv.height=r.height*dpr;D.cv.style.width=r.width+"px";D.cv.style.height=r.height+"px";D.ctx.scale(dpr,dpr);redraw()}
+function redraw(){var w=D.bw.clientWidth,h=D.bw.clientHeight;D.ctx.clearRect(0,0,w,h);D.ctx.fillStyle="#f8fafc";D.ctx.fillRect(0,0,w,h);for(var i=0;i<S.stk.length;i++)ds(D.ctx,S.stk[i])}
+function ds(ctx,s){if(!s||!s.points||s.points.length<2)return;ctx.save();ctx.beginPath();ctx.strokeStyle=s.color;ctx.lineWidth=s.sz;ctx.lineCap="round";ctx.lineJoin="round";ctx.globalCompositeOperation=s.eraser?"destination-out":"source-over";ctx.moveTo(s.points[0].x,s.points[0].y);for(var i=1;i<s.points.length;i++)ctx.lineTo(s.points[i].x,s.points[i].y);ctx.stroke();ctx.restore()}
+
+async function hOffer(o){
+if(S.pc)S.pc.close();
+S.pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+S.pc.ontrack=function(e){if(e.streams&&e.streams[0]){D.tv.srcObject=e.streams[0];D.vo.style.display="none";D.tv.play().catch(function(){}};
+S.pc.onicecandidate=function(e){if(e.candidate&&S.rid&&S.tsid)act("signal:ice",{target_sid:S.tsid,candidate:e.candidate})};
+try{await S.pc.setRemoteDescription(new RTCSessionDescription(o));var a=await S.pc.createAnswer();await S.pc.setLocalDescription(a);act("signal:answer",{target_sid:S.tsid,answer:S.pc.localDescription})}catch(e){console.error("webrtc",e)}
+}
+
+var rt=null;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(init,200)});
+try{init()}catch(e){if(dbg)dbg.textContent="init error: "+e.message;dbg&&(dbg.style.background="#ef4444")}
+
+// URL参数预填
+try{var p=new URLSearchParams(window.location.search);var ru=p.get("room");if(ru)D.rc.value=ru.toUpperCase();}catch(e){}
+});
+</script>
+</body>
+</html>
